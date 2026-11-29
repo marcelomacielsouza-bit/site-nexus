@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Manutenções Industriais — Gravataí/RS</title>
+<meta name="description" content="Manutenção industrial mecânica, elétrica, preventiva, preditiva e corretiva em Gravataí e Região Metropolitana de Porto Alegre. Equipe experiente, atendimento emergencial 24h.">
+<meta property="og:title" content="Nexus Manutenções Industriais">
+<meta property="og:description" content="Empresa nova, equipe experiente. Manutenção industrial em Gravataí/RS.">
+<meta name="theme-color" content="#16181b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%2316181b'/><path d='M16 48V16h7l18 22V16h7v32h-7L23 26v22z' fill='%23f5c400'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#16181b; --bg2:#1d2024; --panel:#23272c; --line:#33383f;
+    --text:#e9ebee; --dim:#9aa1aa; --yellow:#f5c400; --rust:#c8572b; --ok:#3fbf6f;
+    --display:'Oswald',sans-serif; --mono:'IBM Plex Mono',monospace; --body:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{width:min(1160px,92%);margin:0 auto}
+  .mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+  :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+
+  /* hazard stripe */
+  .stripe{height:8px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,#111 14px 28px)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(22,24,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-mark{width:38px;height:38px;background:var(--yellow);color:#111;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.4rem;clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%)}
+  .logo b{font-family:var(--display);font-size:1.25rem;letter-spacing:.04em}
+  .logo span{display:block;font-family:var(--mono);font-size:.62rem;color:var(--dim);letter-spacing:.14em}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{text-decoration:none;font-size:.92rem;color:var(--dim);transition:color .2s}
+  nav a:hover{color:var(--yellow)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;font-family:var(--mono);cursor:pointer}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:1rem;text-decoration:none;border:2px solid var(--yellow);cursor:pointer;transition:.2s}
+  .btn-solid{background:var(--yellow);color:#111}
+  .btn-solid:hover{background:#ffd633}
+  .btn-ghost{color:var(--yellow);background:transparent}
+  .btn-ghost:hover{background:rgba(245,196,0,.1)}
+
+  /* hero */
+  .hero{padding:90px 0 80px;position:relative;overflow:hidden;background:
+    linear-gradient(transparent 0 calc(100% - 1px),var(--line) 0) 0 0/100% 48px,
+    linear-gradient(90deg,transparent 0 calc(100% - 1px),var(--line) 0) 0 0/48px 100%;}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 0,var(--bg) 70%);pointer-events:none}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+  .tag{display:inline-block;border:1px solid var(--yellow);color:var(--yellow);padding:5px 12px;margin-bottom:22px}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem)}
+  .hero h1 em{font-style:normal;color:var(--yellow)}
+  .hero p.lead{font-size:1.12rem;color:var(--dim);max-width:560px;margin:22px 0 34px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+  .hmi{background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+  .hmi-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+  .led{display:inline-flex;align-items:center;gap:8px;color:var(--ok)}
+  .led::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:blink 2s infinite}
+  @keyframes blink{50%{opacity:.35}}
+  .hmi-grid{display:grid;grid-template-columns:1fr 1fr}
+  .metric{padding:22px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .metric:nth-child(2n){border-right:none}
+  .metric:nth-last-child(-n+2){border-bottom:none}
+  .metric .v{font-family:var(--display);font-size:2.3rem;color:var(--yellow);line-height:1.1}
+  .bar{height:4px;background:var(--line);margin-top:10px}
+  .bar i{display:block;height:100%;background:var(--yellow);width:0;transition:width 1.6s ease}
+
+  /* ticker */
+  .ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;white-space:nowrap}
+  .ticker-track{display:inline-flex;gap:48px;padding:14px 0;animation:scroll 40s linear infinite}
+  .ticker-track span{font-family:var(--mono);font-size:.8rem;color:var(--dim);letter-spacing:.1em}
+  .ticker-track b{color:var(--yellow);font-weight:500}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{padding:96px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:52px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(2rem,4vw,3rem)}
+  .sec-head p{max-width:460px;color:var(--dim)}
+
+  /* differentials */
+  .diff{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .diff article{background:var(--bg);padding:36px 30px}
+  .diff .n{font-family:var(--display);font-size:3rem;color:var(--line);line-height:1}
+  .diff h3{font-size:1.35rem;margin:14px 0 10px}
+  .diff p{color:var(--dim);font-size:.96rem}
+
+  /* services */
+  #servicos{background:var(--bg2)}
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);padding:30px 26px;position:relative;transition:.25s}
+  .card:hover{border-color:var(--yellow);transform:translateY(-4px)}
+  .card .code{position:absolute;top:18px;right:20px;font-family:var(--mono);font-size:.72rem;color:var(--yellow);border:1px solid var(--line);padding:3px 8px}
+  .card svg{width:38px;height:38px;stroke:var(--yellow);fill:none;stroke-width:1.6;margin-bottom:18px}
+  .card h3{font-size:1.3rem;margin-bottom:10px}
+  .card p{color:var(--dim);font-size:.94rem}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
+  .step{padding:28px 22px;border-top:3px solid var(--line);position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);color:var(--yellow);font-size:.85rem}
+  .step::after{content:"";position:absolute;top:-7px;left:22px;width:11px;height:11px;background:var(--yellow)}
+  .step h3{font-size:1.15rem;margin:10px 0 8px}
+  .step p{color:var(--dim);font-size:.9rem}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about p{color:var(--dim);margin-bottom:16px}
+  .about h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:24px}
+  .plate{border:2px solid var(--line);padding:30px;background:var(--panel);font-family:var(--mono);font-size:.85rem}
+  .plate div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:11px 0;gap:16px}
+  .plate div:last-child{border:none}
+  .plate span:first-child{color:var(--dim)}
+  .plate span:last-child{text-align:right}
+  .nrs{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .nrs span{border:1px solid var(--rust);color:#ef8a5e;font-family:var(--mono);font-size:.78rem;padding:6px 12px}
+
+  /* contact */
+  #contato{background:var(--bg2)}
+  .contact{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  form .full{grid-column:1/-1}
+  label{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+  input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:13px 14px;font:inherit;font-size:.95rem}
+  input:focus,select:focus,textarea:focus{border-color:var(--yellow);outline:none}
+  textarea{min-height:120px;resize:vertical}
+  .info{background:var(--panel);border:1px solid var(--line);padding:30px}
+  .info .row{padding:14px 0;border-bottom:1px solid var(--line)}
+  .info .row:last-child{border:none}
+  .info a{text-decoration:none;color:var(--yellow)}
+  .note{font-size:.82rem;color:var(--dim);margin-top:8px}
+
+  footer{padding:32px 0;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  .wa{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.4);z-index:60;transition:transform .2s}
+  .wa:hover{transform:scale(1.08)}
+  .wa svg{width:30px;height:30px;fill:#fff}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .hero .wrap,.about,.contact{grid-template-columns:1fr}
+    .diff,.svc{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    nav ul{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+    nav ul.open{display:flex}
+    nav li a{display:block;padding:16px 4%;border-top:1px solid var(--line)}
+    .menu-btn{display:block}
+    .nav-cta{display:none}
+  }
+  @media (max-width:600px){
+    .diff,.svc,.steps,form{grid-template-columns:1fr}
+    section{padding:70px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="stripe"></div>
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="logo" aria-label="Nexus Manutenções — início">
+      <div class="logo-mark">N</div>
+      <div><b>NEXUS</b><span>MANUTENÇÕES INDUSTRIAIS</span></div>
+    </a>
+    <nav aria-label="Principal">
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">MENU</button>
+      <ul id="menu">
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#processo">Como trabalhamos</a></li>
+        <li><a href="#sobre">A empresa</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a href="#contato" class="btn btn-solid nav-cta" style="padding:10px 18px;font-size:.9rem">Orçamento</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="tag mono" style="color:var(--yellow)">Gravataí · RS · Região Metropolitana</span>
+      <h1>Empresa nova.<br><em>Experiência</em> de chão de fábrica.</h1>
+      <p class="lead">A Nexus Manutenções nasceu da união de técnicos e engenheiros que passaram anos mantendo linhas de produção funcionando. Agora, essa experiência trabalha para a sua indústria.</p>
+      <div class="hero-actions">
+        <a href="#contato" class="btn btn-solid">Solicitar orçamento →</a>
+        <a href="#servicos" class="btn btn-ghost">Ver serviços</a>
+      </div>
+    </div>
+    <div class="hmi reveal" aria-label="Painel de indicadores">
+      <div class="hmi-top"><span class="mono">NEXUS // PAINEL</span><span class="mono led">ONLINE</span></div>
+      <div class="hmi-grid">
+        <div class="metric"><div class="mono">Experiência da equipe</div><div class="v" data-count="20" data-suffix="+ anos">0</div><div class="bar"><i data-w="90%"></i></div></div>
+        <div class="metric"><div class="mono">Atendimento</div><div class="v" data-count="24" data-suffix="h">0</div><div class="bar"><i data-w="100%"></i></div></div>
+        <div class="metric"><div class="mono">Foco em</div><div class="v">Disponib.</div><div class="bar"><i data-w="96%"></i></div></div>
+        <div class="metric"><div class="mono">Normas</div><div class="v">NR-10/12</div><div class="bar"><i data-w="100%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker">
+    <span><b>MEC</b> · MANUTENÇÃO MECÂNICA</span><span><b>ELE</b> · ELÉTRICA INDUSTRIAL</span><span><b>PREV</b> · PREVENTIVA PROGRAMADA</span><span><b>PRED</b> · ANÁLISE DE VIBRAÇÃO E TERMOGRAFIA</span><span><b>AUT</b> · CLP E AUTOMAÇÃO</span><span><b>CALD</b> · CALDEIRARIA E SOLDA</span><span><b>24H</b> · ATENDIMENTO EMERGENCIAL</span>
+  </div>
+</div>
+
+<section id="diferenciais">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="mono" style="color:var(--yellow)">// Por que a Nexus</div><h2>CNPJ novo,<br>bagagem de anos</h2></div>
+      <p>Não somos aprendizes. Cada pessoa da equipe já viveu paradas de linha, quebras inesperadas e prazos apertados dentro da indústria.</p>
+    </div>
+    <div class="diff reveal">
+      <article><div class="n">01</div><h3>Quem já esteve do seu lado</h3><p>Nossa equipe trabalhou dentro de fábricas. Entendemos o custo de cada minuto de máquina parada.</p></article>
+      <article><div class="n">02</div><h3>Resposta rápida</h3><p>Estrutura enxuta, decisão direta e técnico no local sem burocracia. Atendimento emergencial 24 horas.</p></article>
+      <article><div class="n">03</div><h3>Segurança em primeiro lugar</h3><p>Equipe treinada nas normas regulamentadoras e procedimentos de bloqueio e etiquetagem (LOTO).</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="mono" style="color:var(--yellow)">// Serviços</div><h2>O que fazemos</h2></div>
+      <p>Da troca de um rolamento ao plano completo de manutenção da planta.</p>
+    </div>
+    <div class="svc">
+      <div class="card reveal"><span class="code">MEC</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><h3>Mecânica industrial</h3><p>Redutores, bombas, rolamentos, transmissões, alinhamento e montagem de equipamentos.</p></div>
+      <div class="card reveal"><span class="code">ELE</span><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3>Elétrica industrial</h3><p>Painéis, motores, inversores de frequência, quadros de comando e instalações conforme NR-10.</p></div>
+      <div class="card reveal"><span class="code">AUT</span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4M7 9h3M7 12h6"/></svg><h3>Automação e CLP</h3><p>Programação e diagnóstico de CLP, lógica Ladder, sensores, IHM e integração de máquinas.</p></div>
+      <div class="card reveal"><span class="code">PREV</span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 5-4"/></svg><h3>Preventiva</h3><p>Planos de manutenção, inspeções programadas, lubrificação e controle de ordens de serviço.</p></div>
+      <div class="card reveal"><span class="code">PRED</span><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><h3>Preditiva</h3><p>Análise de vibração, termografia e monitoramento para agir antes da falha acontecer.</p></div>
+      <div class="card reveal"><span class="code">CALD</span><svg viewBox="0 0 24 24"><path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/></svg><h3>Caldeiraria e solda</h3><p>Estruturas metálicas, reparos, fabricação de peças, suportes e adequações de máquinas (NR-12).</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="mono" style="color:var(--yellow)">// Método</div><h2>Como trabalhamos</h2></div>
+      <p>Um processo simples e transparente, do primeiro contato ao relatório final.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><h3>Chamado</h3><p>Você entra em contato por WhatsApp, telefone ou formulário.</p></div>
+      <div class="step"><h3>Diagnóstico</h3><p>Técnico avalia o equipamento e identifica a causa raiz.</p></div>
+      <div class="step"><h3>Proposta</h3><p>Orçamento claro, com prazo e escopo definidos.</p></div>
+      <div class="step"><h3>Execução</h3><p>Serviço feito com segurança e mínima interferência na produção.</p></div>
+      <div class="step"><h3>Relatório</h3><p>Registro do que foi feito e recomendações para evitar reincidência.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" style="background:var(--bg2)">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="mono" style="color:var(--yellow)">// A empresa</div>
+      <h2>Nexus Manutenções Ltda</h2>
+      <p>Somos uma empresa recém-criada em Gravataí, formada por profissionais com longa trajetória em manutenção industrial nos setores metalúrgico, químico, de alimentos e de materiais de construção.</p>
+      <p>Decidimos abrir a Nexus para oferecer às indústrias da região o que sempre quisemos ter como clientes: um parceiro técnico que responde rápido, fala a língua da produção e resolve de verdade.</p>
+      <div class="nrs"><span>NR-10</span><span>NR-12</span><span>NR-33</span><span>NR-35</span></div>
+    </div>
+    <div class="plate reveal" aria-label="Dados da empresa">
+      <div><span>RAZÃO SOCIAL</span><span>Nexus Manutenções Ltda</span></div>
+      <div><span>CNPJ</span><span>67.927.237/0001-93</span></div>
+      <div><span>SEDE</span><span>Gravataí — RS</span></div>
+      <div><span>ATENDIMENTO</span><span>Gravataí, Cachoeirinha, Canoas, POA e região</span></div>
+      <div><span>EMERGÊNCIA</span><span style="color:var(--yellow)">24h / 7 dias</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="mono" style="color:var(--yellow)">// Contato</div><h2>Solicite um orçamento</h2></div>
+      <p>Preencha e envie: a mensagem abre direto no nosso WhatsApp.</p>
+    </div>
+    <div class="contact">
+      <form id="form" class="reveal">
+        <div><label for="nome">Nome</label><input id="nome" required autocomplete="name"></div>
+        <div><label for="empresa">Empresa</label><input id="empresa" autocomplete="organization"></div>
+        <div><label for="tel">Telefone</label><input id="tel" type="tel" autocomplete="tel"></div>
+        <div><label for="tipo">Serviço</label>
+          <select id="tipo"><option>Manutenção corretiva / emergência</option><option>Manutenção preventiva</option><option>Manutenção preditiva</option><option>Elétrica industrial</option><option>Automação / CLP</option><option>Caldeiraria e solda</option><option>Outro</option></select>
+        </div>
+        <div class="full"><label for="msg">Descreva o problema ou a necessidade</label><textarea id="msg" required placeholder="Ex.: redutor da esteira com ruído e aquecimento"></textarea></div>
+        <div class="full"><button type="submit" class="btn btn-solid">Enviar pelo WhatsApp →</button></div>
+      </form>
+      <div class="info reveal">
+        <div class="row"><div class="mono">WhatsApp / Telefone</div><a href="https://wa.me/5551994984490" class="wa-link">(51) 99498-4490</a></div>
+        <div class="row"><div class="mono">Endereço</div><span>Gravataí — RS</span></div>
+        <div class="row"><div class="mono">Horário comercial</div><span>Seg a Sex, 8h às 18h · Emergência 24h</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">© <span id="ano">2026</span> Nexus Manutenções Ltda — Gravataí/RS</span>
+    <span class="mono">Mecânica · Elétrica · Automação · Preditiva</span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5551994984490" aria-label="Falar no WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+  // ===== CONFIGURE AQUI o número do WhatsApp (DDI + DDD + número, só dígitos) =====
+  const WHATSAPP = '5551994984490';
+
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => a.href = 'https://wa.me/' + WHATSAPP);
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // menu mobile
+  const btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  btn.addEventListener('click', () => { const o = menu.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); }));
+
+  // ticker duplicado para loop contínuo
+  const t = document.getElementById('ticker'); t.innerHTML += t.innerHTML;
+
+  // formulário -> WhatsApp
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const texto = 'Olá, Nexus! Gostaria de um orçamento.\n\n*Nome:* ' + v('nome') + '\n*Empresa:* ' + (v('empresa') || '-') + '\n*Telefone:* ' + (v('tel') || '-') + '\n*Serviço:* ' + v('tipo') + '\n*Descrição:* ' + v('msg');
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  });
+
+  // animações
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count = el => {
+    const target = +el.dataset.count, suf = el.dataset.suffix || '';
+    if (reduced) { el.textContent = target + suf; return; }
+    const t0 = performance.now();
+    const step = now => { const p = Math.min((now - t0) / 1400, 1); el.textContent = Math.round(target * p) + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('on');
+    en.target.querySelectorAll('[data-count]').forEach(count);
+    en.target.querySelectorAll('[data-w]').forEach(b => b.style.width = b.dataset.w);
+    io.unobserve(en.target);
+  }), { threshold: .2 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
