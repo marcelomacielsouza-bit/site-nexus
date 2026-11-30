@@ -7,15 +7,15 @@
 <meta name="description" content="Manutenção industrial mecânica, elétrica, preventiva, preditiva e corretiva em Gravataí e Região Metropolitana de Porto Alegre. Equipe experiente, atendimento emergencial 24h.">
 <meta property="og:title" content="Nexus Manutenções Industriais">
 <meta property="og:description" content="Empresa nova, equipe experiente. Manutenção industrial em Gravataí/RS.">
-<meta name="theme-color" content="#16181b">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%2316181b'/><path d='M16 48V16h7l18 22V16h7v32h-7L23 26v22z' fill='%23f5c400'/></svg>">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%2307090d'/><path d='M16 48V16h7l18 22V16h7v32h-7L23 26v22z' fill='%232f8bff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#16181b; --bg2:#1d2024; --panel:#23272c; --line:#33383f;
-    --text:#e9ebee; --dim:#9aa1aa; --yellow:#f5c400; --rust:#c8572b; --ok:#3fbf6f;
+    --bg:#07090d; --bg2:#0d1117; --panel:#141a22; --line:#243040;
+    --text:#e9ebee; --dim:#9aa1aa; --yellow:#2f8bff; --rust:#c8572b; --ok:#3fbf6f;
     --display:'Oswald',sans-serif; --mono:'IBM Plex Mono',monospace; --body:'Inter',system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -28,10 +28,11 @@
   :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 
   /* hazard stripe */
-  .stripe{height:8px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,#111 14px 28px)}
+  .stripe{height:3px;background:linear-gradient(90deg,transparent,var(--yellow),transparent)}
+  .logo img{height:48px;width:auto;display:block;mix-blend-mode:lighten}
 
   /* header */
-  header{position:sticky;top:0;z-index:50;background:rgba(22,24,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:50;background:rgba(7,9,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
   .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
   .logo-mark{width:38px;height:38px;background:var(--yellow);color:#111;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.4rem;clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%)}
@@ -43,10 +44,10 @@
   .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;font-family:var(--mono);cursor:pointer}
 
   .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:1rem;text-decoration:none;border:2px solid var(--yellow);cursor:pointer;transition:.2s}
-  .btn-solid{background:var(--yellow);color:#111}
-  .btn-solid:hover{background:#ffd633}
+  .btn-solid{background:var(--yellow);color:#fff}
+  .btn-solid:hover{background:#5aa3ff}
   .btn-ghost{color:var(--yellow);background:transparent}
-  .btn-ghost:hover{background:rgba(245,196,0,.1)}
+  .btn-ghost:hover{background:rgba(47,139,255,.12)}
 
   /* hero */
   .hero{padding:90px 0 80px;position:relative;overflow:hidden;background:
@@ -173,8 +174,7 @@
 <header>
   <div class="wrap nav">
     <a href="#inicio" class="logo" aria-label="Nexus Manutenções — início">
-      <div class="logo-mark">N</div>
-      <div><b>NEXUS</b><span>MANUTENÇÕES INDUSTRIAIS</span></div>
+      <img src="logo.webp" alt="Nexus Manutenções" width="198" height="48">
     </a>
     <nav aria-label="Principal">
       <button class="menu-btn" aria-expanded="false" aria-controls="menu">MENU</button>
